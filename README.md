@@ -14,7 +14,7 @@ Das Paket enthält:
 
 Voraussetzung: eine aktuelle n8n-Version (getestet mit n8n 2.49) mit erlaubten Community Nodes. Das ist bei selbst betriebenen Instanzen Standard und lässt sich mit `N8N_COMMUNITY_PACKAGES_ENABLED=false` abschalten.
 
-**Über npm (wenn das Paket veröffentlicht ist):** In n8n unter *Settings → Community Nodes → Install* den Paketnamen `n8n-nodes-erp-simulator` eingeben.
+**Über npm (empfohlen):** In n8n unter *Settings → Community Nodes → Install* den Paketnamen `n8n-nodes-erp-simulator` eingeben. Dort lassen sich auch neue Versionen einspielen.
 
 **Ohne npm, aus der gepackten Datei:** Die Datei `n8n-nodes-erp-simulator-<version>.tgz` entsteht mit `npm run build && npm pack` (oder als Artefakt der CI). Sie wird im Ordner `nodes` des n8n-Benutzerverzeichnisses installiert, danach n8n neu starten:
 
@@ -89,6 +89,21 @@ npm run typecheck && npm run lint && npm run build
 `npm run dev` startet n8n mit dem Paket im Entwicklungsmodus (http://localhost:5678).
 
 Der Aufbau folgt der Vorlage von `@n8n/node-cli` (siehe `AGENTS.md` und `.agents/`). Die Nodes sind wie der Simulator auf Deutsch beschriftet. Deshalb sind in `eslint.config.mjs` die Regeln zum englischen Wortlaut der n8n-Konventionen abgeschaltet und `strict` steht in `package.json` auf `false`. Eine Veröffentlichung als geprüfter Node für n8n Cloud ist damit nicht vorgesehen.
+
+## Neue Version veröffentlichen
+
+Der Workflow `.github/workflows/publish.yml` veröffentlicht das Paket auf npm, sobald ein Versions-Tag gepusht wird. Er meldet sich mit dem Repository-Secret `NPM_TOKEN` an und veröffentlicht mit npm-Provenance.
+
+1. Version in `package.json` (und `package-lock.json`, z. B. mit `npm version 0.2.0 --no-git-tag-version`) und in `CHANGELOG.md` eintragen, committen und nach `main` bringen.
+2. Tag setzen und pushen; der Tag muss genau der Version entsprechen:
+
+```bash
+git tag 0.2.0
+```
+
+```bash
+git push origin 0.2.0
+```
 
 ## Lizenz
 

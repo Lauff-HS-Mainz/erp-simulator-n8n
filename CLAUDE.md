@@ -30,6 +30,7 @@ Der Node ist programmatisch und nicht deklarativ, weil einige Operationen mehr a
 - **Geheimnisse** nur in den Zugangsdaten (`password: true`), nie loggen; das Webhook-Geheimnis liegt in den statischen Daten des Workflows.
 - Neue Abhängigkeiten erst nach Bestätigung durch Prof. Lauff.
 - Vor jedem Commit `npm run typecheck`, `npm run lint` und `npm run build`; bei Versionswechsel `CHANGELOG.md` nachziehen.
+- **Veröffentlichen:** Ein gepushter Tag wie `0.2.0` startet `.github/workflows/publish.yml` (npm mit Provenance, Secret `NPM_TOKEN`). Der Tag muss der Version in `package.json` entsprechen. Tags nur auf Wunsch von Prof. Lauff setzen.
 
 ## Testen
 

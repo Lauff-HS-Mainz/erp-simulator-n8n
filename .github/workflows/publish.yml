@@ -1,0 +1,59 @@
+# Veröffentlicht das Paket auf npm, sobald ein Versions-Tag gepusht wird (z. B. 0.2.0).
+#
+# Ablauf für eine neue Version:
+#   1. Version in package.json und CHANGELOG.md eintragen, committen und nach main pushen
+#   2. git tag 0.2.0 && git push origin 0.2.0
+#
+# `npm run release` erkennt GitHub Actions und führt dann Linter und Build aus und
+# veröffentlicht mit npm-Provenance (Nachweis von Repository und Commit; dafür
+# id-token: write und ein öffentliches Repository).
+#
+# Anmeldung bei npm: das Repository-Secret NPM_TOKEN (Granular Access Token mit
+# „Read and write“). Alternativ Trusted Publishing auf npmjs.com einrichten
+# (Workflow publish.yml) und NPM_TOKEN entfernen; dann meldet sich npm über OIDC an.
+
+name: Veröffentlichen
+
+on:
+  push:
+    tags:
+      - '*.*.*'
+
+jobs:
+  publish:
+    name: Auf npm veröffentlichen
+    runs-on: ubuntu-latest
+
+    permissions:
+      id-token: write
+      contents: read
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Node.js einrichten
+        uses: actions/setup-node@v4
+        with:
+          node-version: 'lts/*'
+          cache: 'npm'
+
+      - name: Abhängigkeiten installieren
+        run: npm ci
+
+      - name: Tag passt zur Version in package.json
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          if [ "$VERSION" != "$GITHUB_REF_NAME" ]; then
+            echo "Tag $GITHUB_REF_NAME passt nicht zur Version $VERSION in package.json" >&2
+            exit 1
+          fi
+
+      - name: Typprüfung
+        run: npm run typecheck
+
+      - name: Veröffentlichen
+        run: |
+          [ -n "$NPM_TOKEN" ] && npm config set //registry.npmjs.org/:_authToken "$NPM_TOKEN"
+          npm run release
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
