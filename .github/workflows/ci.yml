@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Node.js einrichten
+        uses: actions/setup-node@v4
+        with:
+          node-version: 'lts/*'
+          cache: 'npm'
+
+      - name: Abhängigkeiten installieren
+        run: npm ci
+
+      - name: Typprüfung
+        run: npm run typecheck
+
+      - name: Linter
+        run: npm run lint
+
+      - name: Bauen
+        run: npm run build
+
+      - name: Paket packen
+        run: npm pack
+
+      - name: Paket als Artefakt ablegen
+        uses: actions/upload-artifact@v4
+        with:
+          name: n8n-nodes-erp-simulator
+          path: n8n-nodes-erp-simulator-*.tgz

@@ -1,0 +1,18 @@
+{
+	"node": "n8n-nodes-erp-simulator.erpSimulator",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Finance & Accounting", "Sales"],
+	"resources": {
+		"credentialDocumentation": [
+			{
+				"url": "https://github.com/Lauff-HS-Mainz/erp-simulator-n8n#zugangsdaten"
+			}
+		],
+		"primaryDocumentation": [
+			{
+				"url": "https://github.com/Lauff-HS-Mainz/erp-simulator-n8n#readme"
+			}
+		]
+	}
+}
