@@ -1,6 +1,6 @@
 # n8n-nodes-erp-simulator
 
-n8n-Nodes für den [ERP-Simulator](https://app.erp-simulator.de) der Hochschule Mainz. Damit lassen sich Geschäftsprozesse im simulierten ERP automatisieren, ohne jede Anfrage von Hand im Node *HTTP Request* zu bauen.
+n8n-Nodes für den [ERP-Simulator](https://app.erp-simulator.de) von Prof. Dr. Markus Lauff. Damit lassen sich Geschäftsprozesse im simulierten ERP automatisieren, ohne jede Anfrage von Hand im Node *HTTP Request* zu bauen.
 
 Das Paket enthält:
 
