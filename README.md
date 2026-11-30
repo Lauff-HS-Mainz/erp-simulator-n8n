@@ -92,7 +92,7 @@ Der Aufbau folgt der Vorlage von `@n8n/node-cli` (siehe `AGENTS.md` und `.agents
 
 ## Neue Version veröffentlichen
 
-Der Workflow `.github/workflows/publish.yml` veröffentlicht das Paket auf npm, sobald ein Versions-Tag gepusht wird. Er meldet sich mit dem Repository-Secret `NPM_TOKEN` an und veröffentlicht mit npm-Provenance.
+Der Workflow `.github/workflows/publish.yml` veröffentlicht das Paket auf npm, sobald ein Versions-Tag gepusht wird, oder von Hand auf GitHub unter *Actions → Veröffentlichen → Run workflow* (Branch `main`, veröffentlicht die Version aus `package.json`). Er meldet sich mit dem Repository-Secret `NPM_TOKEN` an und veröffentlicht mit npm-Provenance.
 
 1. Version in `package.json` (und `package-lock.json`, z. B. mit `npm version 0.2.0 --no-git-tag-version`) und in `CHANGELOG.md` eintragen, committen und nach `main` bringen.
 2. Tag setzen und pushen; der Tag muss genau der Version entsprechen:

@@ -3,6 +3,7 @@
 # Ablauf für eine neue Version:
 #   1. Version in package.json und CHANGELOG.md eintragen, committen und nach main pushen
 #   2. git tag 0.2.0 && git push origin 0.2.0
+#      oder auf GitHub unter Actions → Veröffentlichen → Run workflow (Branch main)
 #
 # `npm run release` erkennt GitHub Actions und führt dann Linter und Build aus und
 # veröffentlicht mit npm-Provenance (Nachweis von Repository und Commit; dafür
@@ -18,6 +19,8 @@ on:
   push:
     tags:
       - '*.*.*'
+  # Start von Hand: veröffentlicht die Version aus package.json
+  workflow_dispatch:
 
 jobs:
   publish:
@@ -41,6 +44,7 @@ jobs:
         run: npm ci
 
       - name: Tag passt zur Version in package.json
+        if: github.ref_type == 'tag'
         run: |
           VERSION=$(node -p "require('./package.json').version")
           if [ "$VERSION" != "$GITHUB_REF_NAME" ]; then
