@@ -1,6 +1,6 @@
 # Änderungen
 
-## Unveröffentlicht
+## 0.2.0
 
 - E-Mail: neue Operation „Senden“ (`POST /api/mail/send`): neue Mail an einen Kunden, einen Lieferanten oder eine Adresse aus den Stammdaten; der Simulator legt sie im Ordner SENT ab.
 
