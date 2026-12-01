@@ -132,7 +132,7 @@ export const loadOptions = {
 		return suppliers.map((s) => ({ name: `${s.number} – ${s.name}`, value: Number(s.id) }));
 	},
 
-	/** Ordner des Postfachs; Wert ist der Name (INBOX, ARCHIVE oder ein eigener Ordner). */
+	/** Ordner des Postfachs; Wert ist der Name (INBOX, ARCHIVE, SENT oder ein eigener Ordner). */
 	async getMailFolders(this: ILoadOptionsFunctions): Promise<INodePropertyOptions[]> {
 		const folders = (await erpRequest.call(this, 'GET', '/api/mail/folders')) as IDataObject[];
 		return folders.map((f) => ({

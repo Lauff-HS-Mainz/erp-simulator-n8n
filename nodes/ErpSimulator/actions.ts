@@ -372,6 +372,23 @@ export const actions: Record<string, Record<string, Action>> = {
 			if (additional.folder !== undefined) body.folder = String(additional.folder);
 			return erpRequest.call(this, 'POST', '/api/mail/emails', body);
 		},
+		async send(i) {
+			const recipientType = this.getNodeParameter('recipientType', i) as string;
+			const recipient: IDataObject =
+				recipientType === 'customer'
+					? { customerId: Number(id(this, 'recipientCustomer', i)) }
+					: recipientType === 'supplier'
+						? { supplierId: Number(id(this, 'recipientSupplier', i)) }
+						: { to: String(this.getNodeParameter('to', i)).trim() };
+			const toName = this.getNodeParameter('toName', i, '') as string;
+			const body: IDataObject = {
+				...recipient,
+				...clean({ toName }),
+				subject: this.getNodeParameter('subject', i),
+				...mailBody(this, i),
+			};
+			return erpRequest.call(this, 'POST', '/api/mail/send', body);
+		},
 		async reply(i) {
 			const subject = this.getNodeParameter('replySubject', i, '') as string;
 			const body = { ...clean({ subject }), ...mailBody(this, i) };

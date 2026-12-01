@@ -1,5 +1,5 @@
 import type { INodeProperties } from 'n8n-workflow';
-import { mailBodyFields, returnAllAndLimit, show } from './common';
+import { locator, mailBodyFields, returnAllAndLimit, show } from './common';
 
 const R = 'email';
 
@@ -43,6 +43,13 @@ export const emailOperations: INodeProperties[] = [
 				description: 'Mail mit dem ganzen Verlauf löschen',
 			},
 			{
+				name: 'Senden',
+				value: 'send',
+				action: 'Neue Mail senden',
+				description:
+					'Neue Mail an einen Kunden oder Lieferanten senden; sie wird im Ordner SENT abgelegt',
+			},
+			{
 				name: 'Verschieben',
 				value: 'move',
 				action: 'Mail verschieben',
@@ -76,6 +83,54 @@ export const emailFieldsDescription: INodeProperties[] = [
 		description: 'Ordner aus der Liste oder per Ausdruck dessen Name bzw. ID',
 	},
 
+	// Senden
+	{
+		displayName: 'Empfänger',
+		name: 'recipientType',
+		type: 'options',
+		displayOptions: show(R, ['send']),
+		options: [
+			{ name: 'Kunde', value: 'customer' },
+			{ name: 'Lieferant', value: 'supplier' },
+			{
+				name: 'E-Mail-Adresse',
+				value: 'address',
+				description: 'Adresse eines Kunden oder Lieferanten dieses Unternehmens',
+			},
+		],
+		default: 'customer',
+	},
+	{
+		...locator({
+			name: 'recipientCustomer',
+			displayName: 'Kunde',
+			searchListMethod: 'searchCustomers',
+			resource: R,
+			operations: ['send'],
+		}),
+		displayOptions: { show: { resource: [R], operation: ['send'], recipientType: ['customer'] } },
+	},
+	{
+		...locator({
+			name: 'recipientSupplier',
+			displayName: 'Lieferant',
+			searchListMethod: 'searchSuppliers',
+			resource: R,
+			operations: ['send'],
+		}),
+		displayOptions: { show: { resource: [R], operation: ['send'], recipientType: ['supplier'] } },
+	},
+	{
+		displayName: 'Empfänger (E-Mail)',
+		name: 'to',
+		type: 'string',
+		placeholder: 'name@email.com',
+		required: true,
+		default: '',
+		displayOptions: { show: { resource: [R], operation: ['send'], recipientType: ['address'] } },
+		description: 'Muss die Adresse eines Kunden oder Lieferanten dieses Unternehmens sein',
+	},
+
 	// Eingang simulieren
 	{
 		displayName: 'Absender (E-Mail)',
@@ -93,9 +148,17 @@ export const emailFieldsDescription: INodeProperties[] = [
 		type: 'string',
 		required: true,
 		default: '',
-		displayOptions: show(R, ['simulateIncoming']),
+		displayOptions: show(R, ['simulateIncoming', 'send']),
 	},
-	...mailBodyFields(R, ['simulateIncoming', 'reply']),
+	...mailBodyFields(R, ['simulateIncoming', 'reply', 'send']),
+	{
+		displayName: 'Name Des Empfängers',
+		name: 'toName',
+		type: 'string',
+		default: '',
+		displayOptions: show(R, ['send']),
+		description: 'Ohne Angabe der Name des Kunden bzw. Lieferanten',
+	},
 	{
 		displayName: 'Weitere Felder',
 		name: 'additionalFields',
@@ -178,7 +241,7 @@ export const emailFieldsDescription: INodeProperties[] = [
 				type: 'options',
 				options: [
 					{ name: 'Eingegangen', value: 'INBOUND' },
-					{ name: 'Gesendete Antworten', value: 'OUTBOUND' },
+					{ name: 'Gesendet (Antworten Und Ordner SENT)', value: 'OUTBOUND' },
 				],
 				default: 'INBOUND',
 			},
