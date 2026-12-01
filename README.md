@@ -51,7 +51,7 @@ Mit *Test* prüft n8n den Key gegen `GET /api/tenant`. Jeder Key gehört zu gena
 | Kunde | Anlegen, Abrufen, Auflisten, Ändern, Löschen, Aufträge abrufen, Rechnungen abrufen |
 | Lieferant | Anlegen, Abrufen, Auflisten, Ändern, Löschen |
 | Produkt | Anlegen, Abrufen (ID oder Artikelnummer), Auflisten (u. a. nur auf Meldebestand), Ändern, Löschen, Lagerbuchung, Lagerbewegungen abrufen |
-| E-Mail | Auflisten, Abrufen (mit Verlauf), Eingang simulieren, Antworten, Verschieben, Als gelesen/ungelesen markieren, Löschen |
+| E-Mail | Auflisten, Abrufen (mit Verlauf), Eingang simulieren, Antworten, Senden (neue Mail an einen Kunden oder Lieferanten, abgelegt im Ordner SENT), Verschieben, Als gelesen/ungelesen markieren, Löschen |
 | E-Mail-Ordner | Auflisten, Anlegen, Löschen |
 | Ereignis | Abrufen, Auflisten ab einer Ereignis-ID (Polling) |
 | Simulation | Schritt ausführen, Zeitsprung, Status abrufen |

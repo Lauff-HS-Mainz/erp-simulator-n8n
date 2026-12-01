@@ -11,7 +11,7 @@ export const EVENT_TYPES: Array<{ value: string; name: string }> = [
 	{ value: 'email.moved', name: 'Mail verschoben' },
 	{ value: 'email.read', name: 'Mail gelesen' },
 	{ value: 'email.received', name: 'Mail eingegangen' },
-	{ value: 'email.sent', name: 'Antwort gesendet' },
+	{ value: 'email.sent', name: 'Mail gesendet (Antwort oder neue Mail)' },
 	{ value: 'email.unread', name: 'Mail als ungelesen markiert' },
 	{ value: 'invoice.created', name: 'Rechnung erstellt' },
 	{ value: 'invoice.dunning', name: 'Rechnung gemahnt' },

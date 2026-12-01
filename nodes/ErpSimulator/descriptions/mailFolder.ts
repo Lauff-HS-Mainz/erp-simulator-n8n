@@ -54,6 +54,6 @@ export const mailFolderFieldsDescription: INodeProperties[] = [
 		default: '',
 		displayOptions: show(R, ['delete']),
 		description:
-			'INBOX und ARCHIVE lassen sich nicht löschen; per Ausdruck auch Name oder ID des Ordners',
+			'INBOX, ARCHIVE und SENT lassen sich nicht löschen; per Ausdruck auch Name oder ID des Ordners',
 	},
 ];
