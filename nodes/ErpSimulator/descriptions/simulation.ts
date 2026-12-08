@@ -53,7 +53,7 @@ export const simulationFieldsDescription: INodeProperties[] = [
 				name: 'deliverPurchaseOrders',
 				type: 'boolean',
 				default: true,
-				description: 'Ob fällige Bestellungen geliefert werden (den Wareneingang bucht man selbst)',
+				description: 'Ob fällige Bestellungen geliefert werden; der Simulator bucht dabei den Wareneingang',
 			},
 			{
 				displayName: 'Neue Bestellungen',
