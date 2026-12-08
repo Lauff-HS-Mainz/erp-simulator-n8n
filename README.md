@@ -2,6 +2,8 @@
 
 n8n-Nodes für den [ERP-Simulator](https://app.erp-simulator.de) von Prof. Dr. Markus Lauff. Damit lassen sich Geschäftsprozesse im simulierten ERP automatisieren, ohne jede Anfrage von Hand im Node *HTTP Request* zu bauen.
 
+Wie man damit die Order-to-Cash- und Procure-to-Pay-Prozesse des Simulators automatisiert, zeigen Schritt für Schritt die **[Übungen mit den n8n-Nodes](https://app.erp-simulator.de/exercises/n8n-nodes)**.
+
 Das Paket enthält:
 
 | Baustein | Zweck |
