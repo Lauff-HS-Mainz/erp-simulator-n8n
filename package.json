@@ -1,6 +1,6 @@
 {
 	"name": "n8n-nodes-erp-simulator",
-	"version": "0.2.0",
+	"version": "0.2.1",
 	"description": "n8n-Nodes für den ERP-Simulator von Prof. Dr. Markus Lauff: Stammdaten, Belegfluss, Postfach und Simulation über die REST-API, Ereignisse per Webhook-Trigger",
 	"license": "MIT",
 	"homepage": "https://github.com/Lauff-HS-Mainz/erp-simulator-n8n",
