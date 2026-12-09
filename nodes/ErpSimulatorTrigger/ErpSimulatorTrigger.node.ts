@@ -2,6 +2,7 @@ import { createHmac, randomBytes, timingSafeEqual } from 'crypto';
 import {
 	NodeApiError,
 	NodeConnectionTypes,
+	NodeOperationError,
 	type IDataObject,
 	type JsonObject,
 	type IHookFunctions,
@@ -12,6 +13,7 @@ import {
 } from 'n8n-workflow';
 import { EVENT_TYPE_OPTIONS } from '../shared/eventTypes';
 import { erpRequest } from '../shared/transport';
+import { isPublicWebhookUrl, notPublicWebhookMessage } from '../shared/webhookUrl';
 
 /** Bereiche für Platzhalter wie "order.*" */
 const AREAS = [
@@ -135,9 +137,18 @@ export class ErpSimulatorTrigger implements INodeType {
 				const events = this.getNodeParameter('events') as string[];
 				const secret = randomBytes(32).toString('hex');
 				const workflow = this.getWorkflow();
+				const url = this.getNodeWebhookUrl('default') ?? '';
+				if (!isPublicWebhookUrl(url)) {
+					throw new NodeOperationError(this.getNode(), notPublicWebhookMessage(url), {
+						description:
+							'n8n kennt seine öffentliche Adresse nicht (Variable WEBHOOK_URL). Läuft n8n auf dem eigenen Rechner, ' +
+							'kann der Simulator es nicht erreichen; dann statt des Triggers einen Schedule Trigger mit ' +
+							'„Ereignis → Auflisten“ verwenden.',
+					});
+				}
 				const hook = (await erpRequest.call(this, 'POST', '/api/webhooks', {
 					name: `n8n: ${workflow.name ?? workflow.id ?? 'Workflow'}`.slice(0, 200),
-					url: this.getNodeWebhookUrl('default'),
+					url,
 					events: events.includes('*') ? ['*'] : events,
 					secret,
 					active: true,

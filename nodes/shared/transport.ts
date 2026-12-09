@@ -104,10 +104,15 @@ export function toNodeApiError(
 	const body = erpErrorBody(error);
 	if (!body) return new NodeApiError(this.getNode(), error as JsonObject, { itemIndex });
 	const status = erpStatus(error);
+	const details = formatDetails(body.details);
+	// Bei Validierungsfehlern gehört der Grund in die Meldung: n8n zeigt z. B. beim Veröffentlichen
+	// eines Workflows nur die Meldung, nicht die Beschreibung
+	const message =
+		status === '400' && details ? `${body.error}: ${details.split('\n').join('; ')}` : body.error;
 	return new NodeApiError(this.getNode(), { ...body, httpCode: status } as unknown as JsonObject, {
-		message: body.error,
+		message,
 		// Ohne eigene Beschreibung übernähme n8n die Meldung ein zweites Mal
-		description: formatDetails(body.details) ?? (status ? `HTTP-Status ${status}` : ' '),
+		description: details ?? (status ? `HTTP-Status ${status}` : ' '),
 		httpCode: status,
 		itemIndex,
 	});
