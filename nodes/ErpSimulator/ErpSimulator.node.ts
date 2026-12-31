@@ -128,7 +128,17 @@ export class ErpSimulator implements INodeType {
 				returnData.push(...rows.map((json: IDataObject) => ({ json, pairedItem: { item: i } })));
 			} catch (error) {
 				if (this.continueOnFail()) {
-					returnData.push({ json: errorOutput(error), pairedItem: { item: i } });
+					const item: INodeExecutionData = { json: errorOutput(error), pairedItem: { item: i } };
+					// Nur mit `error` am Item leitet n8n es bei „Continue (using error output)“ an den Ausgang
+					// Error; am JSON allein erkennt es Fehler mit weiteren Feldern wie httpCode nicht. Beim
+					// einfachen „Continue“ ersetzte n8n damit das JSON und httpCode und description fehlten.
+					if (this.getNode().onError === 'continueErrorOutput') {
+						item.error =
+							error instanceof NodeApiError || error instanceof NodeOperationError
+								? error
+								: new NodeOperationError(this.getNode(), error as Error, { itemIndex: i });
+					}
+					returnData.push(item);
 					continue;
 				}
 				// Fehler der API kommen schon als NodeApiError mit der Meldung des Simulators
