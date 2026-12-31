@@ -1,5 +1,9 @@
 # Änderungen
 
+## 0.2.2
+
+- Fehlerausgang: Mit *Settings → On Error → Continue (using error output)* kommen Fehler des Simulators jetzt am Ausgang *Error* an. Bisher liefen sie über *Success* weiter.
+
 ## 0.2.1
 
 - Trigger: Kennt n8n seine öffentliche Adresse nicht (Production URL mit `localhost` o. Ä., meist fehlt `WEBHOOK_URL`), nennt die Meldung beim Veröffentlichen jetzt diese Ursache statt „Validierungsfehler“.

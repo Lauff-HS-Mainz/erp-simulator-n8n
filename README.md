@@ -65,7 +65,7 @@ Hinweise:
 - **Kunde eines Auftrags:** aus der Liste, per ID oder per Kundennummer (`K-10001`).
 - **Positionen** von Aufträgen und Bestellungen einzeln eingeben oder als JSON-Array, z. B. aus einem Code-Node: `[{ "sku": "P-1001", "quantity": 2 }]`.
 - **Listen** liefern je Datensatz ein Item. *Alle zurückgeben* holt alle Seiten, sonst gilt *Anzahl*.
-- **Fehler** zeigen die Meldung des Simulators, z. B. „Kreditlimit überschritten (HTTP 409)“. Mit *Settings → On Error → Continue* läuft der Workflow weiter und das Item enthält `error`.
+- **Fehler** zeigen die Meldung des Simulators, z. B. „Kreditlimit überschritten (HTTP 409)“. Mit *Settings → On Error → Continue* läuft der Workflow weiter und das Item enthält `error`; mit *Continue (using error output)* kommt es an einem eigenen Ausgang *Error* an.
 
 ## Node „ERP-Simulator Trigger“
 
